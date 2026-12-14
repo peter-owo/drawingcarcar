@@ -1,212 +1,181 @@
-const REPO = 'peter-owo/drawingcarcar';
-const BRANCH = 'main';
-const API_FILE = `https://api.github.com/repos/${REPO}/contents/progress.json`;
-const API_HEADERS = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
-
-let parts = [];
-let progress = { version: 1, items: {} };
-let token = sessionStorage.getItem('drawingcarcar-token') || '';
-let saveQueue = [];
-let saving = false;
-
-const $ = id => document.getElementById(id);
-const status = (message, mode = '') => {
-  $('sync-status').textContent = message;
-  $('sync-status').className = `sync-status ${mode ? `is-${mode}` : ''}`;
+const endpoint =
+  "https://drawingcarcar-sync-powo.enchantingchick4.chatgpt.site/progress";
+const $ = (q) => document.querySelector(q),
+  sync = $("#sync"),
+  group = $("#group"),
+  person = $("#person"),
+  search = $("#search"),
+  dialog = $("dialog");
+const groups = {
+  body: "車身與外觀",
+  Liftarms: "樑件",
+  pins: "連接銷",
+  X_rods: "軸與圓桿",
+  connectors: "連接件",
+  Bushs: "套筒",
+  bricks: "積木與燈件",
+  wheels: "輪組",
 };
-const apiHeaders = () => token ? { ...API_HEADERS, Authorization: `Bearer ${token}` } : API_HEADERS;
-const decode = content => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(content.replace(/\s/g, '')), c => c.charCodeAt(0))));
-const encode = value => {
-  const bytes = new TextEncoder().encode(JSON.stringify(value, null, 2) + '\n');
-  let binary = '';
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary);
-};
-
-async function readRemote() {
-  const response = await fetch(`${API_FILE}?ref=${BRANCH}&t=${Date.now()}`, { headers: apiHeaders(), cache: 'no-store' });
-  if (!response.ok) throw new Error(`GitHub 回應 ${response.status}`);
-  const file = await response.json();
-  return { sha: file.sha, data: decode(file.content) };
+let parts = [],
+  filter = "all",
+  loading = false,
+  ready = false,
+  warning = "";
+const pending = new Set();
+function status() {
+  sync.textContent = pending.size
+    ? "儲存中…"
+    : warning || (ready ? "已同步 · 重新整理" : "連線中");
 }
-
-function mergedProgress(remote) {
-  const items = {};
-  for (const part of parts) items[part.id] = remote.items?.[part.id] || progress.items[part.id] || { done: part.initiallyDone, by: '' };
-  return { version: 1, items };
-}
-
-function refreshFilters() {
-  const personSelect = $('person-filter');
-  const previous = personSelect.value;
-  personSelect.replaceChildren(new Option('全部完成者', 'all'), new Option('未填寫', '__blank__'));
-  const people = [...new Set(Object.values(progress.items).map(item => item.by?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-  for (const person of people) personSelect.add(new Option(person, person));
-  personSelect.value = [...personSelect.options].some(option => option.value === previous) ? previous : 'all';
-}
-
-function render() {
-  const query = $('search').value.trim().toLocaleLowerCase();
-  const statusFilter = $('status-filter').value;
-  const personFilter = $('person-filter').value;
-  const groupFilter = $('group-filter').value;
-  const filtered = parts.filter(part => {
-    const item = progress.items[part.id];
-    if (query && !`${part.number} ${part.name} ${part.group}`.toLocaleLowerCase().includes(query)) return false;
-    if (statusFilter === 'done' && !item.done) return false;
-    if (statusFilter === 'todo' && item.done) return false;
-    if (personFilter === '__blank__' && item.by?.trim()) return false;
-    if (personFilter !== 'all' && personFilter !== '__blank__' && item.by?.trim() !== personFilter) return false;
-    if (groupFilter !== 'all' && part.group !== groupFilter) return false;
-    return true;
-  });
-  const done = parts.filter(part => progress.items[part.id].done).length;
-  $('total-count').textContent = parts.length;
-  $('done-count').textContent = done;
-  $('todo-count').textContent = parts.length - done;
-  $('percent-count').textContent = `${Math.round(done / parts.length * 100)}%`;
-  $('progress-fill').style.width = `${done / parts.length * 100}%`;
-  $('result-count').textContent = `顯示 ${filtered.length} / ${parts.length} 項`;
-  $('empty-state').hidden = filtered.length > 0;
-
-  const fragment = document.createDocumentFragment();
-  for (const part of filtered) {
-    const item = progress.items[part.id];
-    const row = document.createElement('tr');
-    const number = row.insertCell();
-    number.className = 'part-number'; number.textContent = part.number;
-    const imageCell = row.insertCell();
-    const image = document.createElement('img');
-    image.className = 'part-image'; image.src = part.image; image.alt = `${part.name}零件圖`; image.loading = 'lazy';
-    imageCell.append(image);
-    const nameCell = row.insertCell();
-    const name = document.createElement('div'); name.className = 'part-name'; name.textContent = part.name;
-    const meta = document.createElement('div'); meta.className = 'part-meta';
-    const pageLink = document.createElement('a'); pageLink.href = `manual.pdf#page=${part.page}`; pageLink.target = '_blank'; pageLink.rel = 'noopener'; pageLink.textContent = `說明書 p.${part.page}`;
-    meta.append(pageLink);
-    if (part.cad) meta.append(document.createTextNode(' · 有 CAD 檔'));
-    nameCell.append(name, meta);
-    const doneCell = row.insertCell();
-    const doneLabel = document.createElement('label'); doneLabel.className = 'done-label';
-    const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = !!item.done; checkbox.disabled = !token;
-    checkbox.setAttribute('aria-label', `${part.name}已完成`);
-    checkbox.addEventListener('change', () => updatePart(part.id, { done: checkbox.checked }));
-    const doneText = document.createElement('span'); doneText.textContent = item.done ? '已完成' : '未完成';
-    doneLabel.append(checkbox, doneText); doneCell.append(doneLabel);
-    const personCell = row.insertCell();
-    const input = document.createElement('input'); input.className = 'person-input'; input.type = 'text'; input.maxLength = 60; input.value = item.by || ''; input.placeholder = token ? '填寫姓名' : '尚未登記'; input.disabled = !token;
-    input.setAttribute('aria-label', `${part.name}完成者`);
-    input.addEventListener('change', () => updatePart(part.id, { by: input.value.trim() }));
-    input.addEventListener('keydown', event => { if (event.key === 'Enter') input.blur(); });
-    personCell.append(input);
-    fragment.append(row);
+function apply(p, v) {
+  if (v && v.rev > p.rev) {
+    p.rev = v.rev;
+    p.done = !!v.done;
+    p.by = v.by;
   }
-  $('parts-body').replaceChildren(fragment);
-  $('connect-button').textContent = token ? '編輯已啟用' : '啟用編輯';
 }
-
-function updatePart(id, patch) {
-  progress.items[id] = { ...progress.items[id], ...patch };
-  saveQueue.push({ id, snapshot: { ...progress.items[id] } });
-  refreshFilters(); render();
-  void flushQueue();
-}
-
-async function flushQueue() {
-  if (saving || !token) return;
-  saving = true;
-  $('retry-button').hidden = true;
-  while (saveQueue.length) {
-    const change = saveQueue[0];
-    status('正在同步變更');
-    let saved = false;
-    for (let attempt = 0; attempt < 4 && !saved; attempt++) {
-      try {
-        const latest = await readRemote();
-        const data = mergedProgress(latest.data);
-        data.items[change.id] = change.snapshot;
-        const response = await fetch(API_FILE, {
-          method: 'PUT', headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: `Update ${change.id} progress`, content: encode(data), sha: latest.sha, branch: BRANCH })
-        });
-        if (response.status === 409) continue;
-        if (!response.ok) throw new Error(`儲存失敗（${response.status}）`);
-        saved = true;
-      } catch (error) {
-        status(error.message, 'error');
-        break;
-      }
-    }
-    if (!saved) {
-      status('同步失敗，請重試', 'error');
-      $('retry-button').hidden = false;
-      saving = false;
-      return;
-    }
-    saveQueue.shift();
-  }
-  saving = false;
-  status('已同步至 GitHub', 'online');
-}
-
-async function refreshRemote() {
-  if (saving || saveQueue.length || document.activeElement?.classList.contains('person-input')) return;
+async function refresh(manual = false) {
+  if (loading || pending.size || !parts.length) return;
+  loading = true;
+  if (manual) warning = "";
   try {
-    const remote = await readRemote();
-    progress = mergedProgress(remote.data);
-    $('retry-button').hidden = true;
-    refreshFilters(); render();
-    status('已與 GitHub 同步', 'online');
-  } catch (error) {
-    status(`無法讀取共用進度：${error.message}`, 'error');
-    $('retry-button').hidden = false;
-  }
-}
-
-async function connect(event) {
-  event.preventDefault();
-  const candidate = $('github-token').value.trim();
-  $('connect-error').textContent = '';
-  try {
-    const response = await fetch('https://api.github.com/user', { headers: { ...API_HEADERS, Authorization: `Bearer ${candidate}` } });
-    if (!response.ok) throw new Error('Token 無效，請重新檢查。');
-    token = candidate;
-    await readRemote();
-    sessionStorage.setItem('drawingcarcar-token', token);
-    $('connect-dialog').close();
-    $('github-token').value = '';
+    const res = await fetch(endpoint, { cache: "no-store" });
+    if (!res.ok) throw Error();
+    const data = await res.json();
+    for (const p of parts)
+      if (!pending.has(p.id) && !p.row.contains(document.activeElement))
+        apply(
+          p,
+          data.find((x) => x.id === p.id),
+        );
+    ready = true;
+    if (warning.startsWith("離線")) warning = "";
     render();
-    if (saveQueue.length) void flushQueue();
-    else await refreshRemote();
-  } catch (error) {
-    token = '';
-    $('connect-error').textContent = `${error.message} 請確認此帳號也有儲存庫存取權。`;
+  } catch {
+    warning = "離線 · 點此重連";
+  } finally {
+    loading = false;
+    status();
   }
 }
-
-async function init() {
+async function save(p, patch) {
+  if (pending.has(p.id)) return;
+  pending.add(p.id);
+  warning = "";
+  status();
+  p.box.disabled = p.input.disabled = true;
   try {
-    const [partResponse, progressResponse] = await Promise.all([fetch('parts.json'), fetch('progress.json')]);
-    if (!partResponse.ok || !progressResponse.ok) throw new Error('無法載入清單檔案');
-    parts = await partResponse.json();
-    progress = mergedProgress(await progressResponse.json());
-    const groups = [...new Set(parts.map(part => part.group))];
-    for (const group of groups) $('group-filter').add(new Option(group, group));
-    refreshFilters(); render();
-    await refreshRemote();
-    setInterval(refreshRemote, 90000);
-  } catch (error) {
-    status(`無法載入：${error.message}`, 'error');
+    const res = await fetch(endpoint, {
+      method: "POST",
+      body: JSON.stringify({
+        id: p.id,
+        rev: p.rev,
+        by: p.by,
+        done: p.done,
+        ...patch,
+      }),
+    });
+    if (!res.ok && res.status !== 409) throw Error();
+    apply(p, await res.json());
+    if (res.status === 409) warning = p.number + " 已由他人修改，請核對後重試";
+  } catch {
+    warning = p.number + " 儲存未確認，點此重新讀取";
+  } finally {
+    pending.delete(p.id);
+    render();
+    status();
   }
 }
-
-$('search').addEventListener('input', render);
-for (const id of ['status-filter', 'person-filter', 'group-filter']) $(id).addEventListener('change', render);
-$('clear-filters').addEventListener('click', () => {
-  $('search').value = ''; $('status-filter').value = 'all'; $('person-filter').value = 'all'; $('group-filter').value = 'all'; render();
-});
-$('connect-button').addEventListener('click', () => token ? (sessionStorage.removeItem('drawingcarcar-token'), token = '', render(), status('編輯已關閉')) : $('connect-dialog').showModal());
-$('close-dialog').addEventListener('click', () => $('connect-dialog').close());
-$('retry-button').addEventListener('click', () => { if (saveQueue.length) void flushQueue(); else void refreshRemote(); });
-$('connect-form').addEventListener('submit', connect);
-void init();
+function create(p) {
+  let tr = (p.row = document.createElement("tr"));
+  tr.innerHTML = `<td>${p.number}</td><td><button class="zoom" aria-label="放大 ${p.name}"><img loading="lazy" src="${p.image}" alt="${p.name}"></button></td><td><b>${p.name}</b><small>${groups[p.group]} · <a target="_blank" href="manual.pdf#page=${p.page}">PDF 第 ${p.page} 頁</a>${p.page === 31 ? " · 示意圖" : ""}</small></td><td><label><input type="checkbox" aria-label="${p.name} 已完成"><span></span></label></td><td><input maxlength="60" placeholder="填寫姓名" aria-label="${p.name} 完成者"></td>`;
+  p.box = tr.querySelector("input");
+  p.input = tr.lastChild.querySelector("input");
+  p.box.onchange = () => save(p, { done: p.box.checked });
+  p.input.onchange = () => {
+    if (p.input.value.trim() !== p.by) save(p, { by: p.input.value.trim() });
+  };
+  p.input.onkeydown = (e) => {
+    if (e.key === "Enter" && !e.isComposing) p.input.blur();
+  };
+  tr.querySelector("button").onclick = () => {
+    dialog.querySelector("img").src = p.image;
+    dialog.querySelector("h2").textContent = p.name;
+    dialog.querySelector("a").href = tr.querySelector("a").href;
+    dialog.showModal();
+  };
+  $("tbody").append(tr);
+}
+function render() {
+  const done = parts.filter((p) => p.done).length;
+  $("#total").textContent =
+    done +
+    " / " +
+    parts.length +
+    " 已完成　" +
+    Math.round((done / parts.length) * 100) +
+    "%";
+  $("#bar").max = parts.length;
+  $("#bar").value = done;
+  const prev = person.value;
+  const names = [...new Set(parts.map((p) => p.by).filter(Boolean))].sort();
+  person.replaceChildren(
+    new Option("全部完成者", ""),
+    new Option("未填寫", "-"),
+    ...names.map((n) => new Option(n, "@" + n)),
+  );
+  if ([...person.options].some((o) => o.value === prev)) person.value = prev;
+  let rows = 0;
+  for (const p of parts) {
+    const s = p.done ? "done" : "todo";
+    const hide =
+      (filter !== "all" && filter !== s) ||
+      (group.value && group.value !== p.group) ||
+      (person.value && person.value !== (p.by ? "@" + p.by : "-")) ||
+      ![p.name, p.number, p.group, groups[p.group], p.cad || ""]
+        .join(" ")
+        .toLowerCase()
+        .includes(search.value.trim().toLowerCase());
+    p.row.hidden = !!hide;
+    if (!hide) rows++;
+    if (pending.has(p.id)) continue;
+    p.row.className = s;
+    p.box.checked = p.done;
+    p.box.nextSibling.textContent = p.done ? "已完成" : "未完成";
+    p.input.disabled = p.box.disabled = !ready;
+    if (document.activeElement !== p.input) p.input.value = p.by;
+  }
+  $("#empty").hidden = !!rows;
+  for (const b of document.querySelectorAll("nav button"))
+    b.setAttribute("aria-pressed", filter === b.dataset.s);
+}
+for (const b of document.querySelectorAll("nav button"))
+  b.onclick = () => {
+    filter = b.dataset.s;
+    render();
+  };
+group.onchange = person.onchange = search.oninput = render;
+$("#clear").onclick = () => {
+  group.value = person.value = search.value = "";
+  filter = "all";
+  render();
+};
+sync.onclick = () => (parts.length ? refresh(true) : location.reload());
+fetch("parts.json")
+  .then((r) => r.json())
+  .then((data) => {
+    parts = data;
+    for (const [key, label] of Object.entries(groups))
+      group.add(new Option(label + " · " + key, key));
+    for (const p of parts) {
+      Object.assign(p, { rev: 0, by: "", done: p.initiallyDone });
+      create(p);
+    }
+    render();
+    refresh();
+    setInterval(() => {
+      if (!document.hidden) refresh();
+    }, 8000);
+    window.onfocus = () => refresh();
+  })
+  .catch(() => (sync.textContent = "清單載入失敗 · 重試"));

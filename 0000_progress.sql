@@ -1,0 +1,1 @@
+CREATE TABLE progress (id TEXT PRIMARY KEY, done INTEGER, by_name TEXT, rev INTEGER NOT NULL);

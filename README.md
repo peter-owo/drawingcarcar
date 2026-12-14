@@ -1,27 +1,7 @@
-# 畫車車：零件協作清單
+# 畫車車
+[零件協作表](https://peter-owo.github.io/drawingcarcar/) 直接編輯。任何取得網址的人都能看到、修改勾選和姓名。請用暱稱。切換欄位或按 Enter 儲存，前景每 8 秒刷新，同一筆衝突時顯示已儲存版本。
 
-依 `assembly_manual.pdf` 整理的相異零件 BOM。網站顯示零件圖、名稱、說明書頁碼、完成狀態及完成者，支援搜尋與狀態、完成者、分類篩選。
+同步服務 https://drawingcarcar-sync-powo.enchantingchick4.chatgpt.site/progress 使用 Sites D1。未修改的品項取 parts.json 初始值，後續依穩定 id 查詢。原 GitHub 進度表已停用。前端公開來源為 https://peter-owo.github.io 。
 
-網站：https://peter-owo.github.io/drawingcarcar/
-
-## 使用
-
-網站公開可讀。要編輯進度，協作者需有 `peter-owo/drawingcarcar` 儲存庫寫入權限，並在網站按「啟用編輯」，輸入只授權這個儲存庫 `Contents: Read and write` 的 GitHub fine-grained personal access token。Token 只保留於該分頁的 `sessionStorage`。每次修改會寫入儲存庫的 `progress.json`；其他電腦會讀取相同檔案，頁面每 90 秒更新一次。
-
-若同時編輯不同零件，程式會重新讀取最新版本並保留其他人的變更；同一零件若同時修改，最後成功寫入者為準。GitHub Pages 的檔案可能有發布延遲，頁面進度直接從 GitHub API 讀取。
-
-## 本機預覽
-
-```sh
-python -m http.server 8000
-```
-
-開啟 `http://localhost:8000`。從檔案總管直接開 `index.html` 會因瀏覽器限制無法讀取 JSON。
-
-## 更新零件清單
-
-`build_catalog.py` 用儲存庫內的 `manual.pdf` 產生 `parts.json` 與 `assets/parts/*.webp`。如需新增或修正品項，修改腳本中的 `PARTS`，重新執行，並依需要調整 `progress.json`。現有 `sw2026` 檔案只用來判定哪些零件先標為完成，不會上傳至網站儲存庫。
-
-## 部署
-
-儲存庫有 `.github/workflows/deploy.yml`，每次推送到 `main` 都會建立並部署 GitHub Pages。Pages 的發布來源已設為 GitHub Actions。
+## 清單
+catalog.txt 逐行列出 id、名稱、PDF 頁碼及取圖區域。安裝 sharp 0.35.6 後執行 node build.mjs。備有 ../sw2026 時比對檔名，否則沿用 parts.json 的檔名。完成僅依檔名推估，未驗證模型尺寸。印刷頁 31 缺頁，輪組由現有檔名補列並以簡圖表示。軟軸頂端依掃描邊界補圓。相同形狀不同顏色合併，貼紙不計。

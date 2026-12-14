@@ -1,0 +1,83 @@
+#body
+body 車身控制底座 1 184 3 540 255
+wing-front-left 前後翼片_A 3 22 33 163 115
+wing-front-right 前後翼片_B 4 30 65 166 150
+nose-fin 前導流板_A 7 631 43 765 129
+nose-b 前導流板_B 7 36 524 174 607
+hood-a 前蓋曲面板_A 6 610 521 778 661
+hood-b 前蓋曲面板_B 6 738 530 922 659
+hood-panel 後蓋通風弧板 18 758 28 1047 207
+side-panel 側整流罩_A 11 30 27 180 134
+side-b 側整流罩_B 14 24 30 181 137
+side-wide 側裙長板 11 43 512 332 685
+fender 輪拱板 9 40 74 208 211
+fender-trim 輪拱弧管 28 214 115 315 165
+fin 尖角小翼片 9 213 539 290 601
+steering-wheel 方向盤 6 6 526 96 590
+hose 車窗軟軸 30 16 0 256 176
+#Liftarms
+beam-angle Liftarm_2L 7 747 521 818 576
+beam-one Liftarm_2L_1X 3 380 50 458 116
+beam-3 直樑_3L_三圓孔 2 830 59 913 130
+connector-t Liftarm_3L_1TX 2 741 61 827 128
+connector-cross Liftarm_3L_2TX 6 264 105 351 170
+mid-3 直樑_3L_中間垂直孔 24 290 16 373 82
+beam-9 Liftarm_9L 20 23 18 244 154
+twist Liftarm_9L_twist 22 805 505 1019 641
+beam-11 Liftarm_11L 27 903 22 1147 185
+beam-2 Liftarm_0.5_2L_2X 7 304 81 363 126
+thin3 Liftarm_0.5_3L_2X 18 156 53 239 115
+beam-5 Liftarm_0.5_4L_2X 24 100 11 202 86
+small-l Liftarm_2x4_L-Spape 7 19 30 127 126
+beam-l Liftarm_3x5_L-Spape 11 736 512 862 641
+ring Liftarm_1L 12 1021 547 1071 593
+#pins
+pin-1 pin_1L 2 260 65 306 106
+pin-2 pin_2L 2 889 562 954 605
+pin-2-axle pin_2L1x 2 1008 78 1069 127
+pin-3 pin_3L 2 924 70 1002 130
+pin-3-axle pin_3L_1X 2 1075 65 1154 128
+double pin_3L_2X 6 420 55 500 111
+stop pin_3L-1Xpin 6 867 599 954 657
+front-pin 前輪軸銷 1 511 203 592 259
+#X_rods
+axle-2 十字軸_2L 2 830 566 887 605
+axle-3 X_rod_3L 7 212 73 290 125
+axle-4 X_rod_4L 24 26 19 122 84
+axle-5 X_rod_5L 7 124 49 240 125
+axle-7 X_rod_7L 18 39 17 197 116
+axle-9 X_rod_9L 6 23 55 218 174
+axle-11 X_rod_11L 22 31 17 272 161
+axle-12 X_rod_12L 1 399 107 655 259
+bar2 圓桿_2L 7 759 86 815 125
+bar3 圓桿_3L 7 180 558 257 606
+bar4 圓桿_4L 3 940 28 1039 94
+#connectors
+connector-l L_X_hat 2 754 532 824 605
+connector-round 圓孔附短銷 3 248 65 310 114
+rod-end 圓孔附十字軸 9 144 552 209 603
+connector-axle T_hat_X 23 865 37 940 97
+t-pin T_hat_circle 12 39 36 107 97
+connector-perp T型三孔附垂直軸孔 24 601 16 690 87
+side-t T型三孔附垂直圓孔 19 50 21 135 95
+short-t 雙向垂直孔接頭 11 427 77 495 135
+angle-end 直角軸套接頭 11 338 78 408 134
+through 2way_X_hat 23 787 41 864 97
+long-t 軸套連接件_3L_中央圓孔 23 639 36 724 103
+sleeve 直通軸套_2L 23 723 43 791 99
+#Bushs
+bush Bush_1L 1 601 218 650 262
+half-bush 半套筒_0.5L 1 651 223 692 263
+#bricks
+tile-long brick_0.5x4L 2 36 31 147 102
+tile-slope 單格斜坡磚 2 145 55 196 104
+stud-square brick_0.5x1L_circle 2 200 64 253 104
+tile1 brick_0.5x1L 18 311 536 364 576
+plate-2 brick_0.5x3L 25 48 519 139 577
+headlight-lens 透明圓板_四凸點 3 71 541 141 594
+headlight-base 圓板_四凸點底座 3 147 544 218 595
+headlight-ring brick_0.5x2L_flatcircle 3 222 545 291 593
+tail-light 透明紅色尾燈 25 267 544 307 578
+#wheels
+wheelrim 輪框 31 0 0 0 0
+tire tire 31 0 0 0 0
