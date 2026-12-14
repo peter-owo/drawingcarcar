@@ -2,6 +2,8 @@
 
 依 `assembly_manual.pdf` 整理的相異零件 BOM。網站顯示零件圖、名稱、說明書頁碼、完成狀態及完成者，支援搜尋與狀態、完成者、分類篩選。
 
+網站：https://peter-owo.github.io/drawingcarcar/
+
 ## 使用
 
 網站公開可讀。要編輯進度，協作者需有 `peter-owo/drawingcarcar` 儲存庫寫入權限，並在網站按「啟用編輯」，輸入只授權這個儲存庫 `Contents: Read and write` 的 GitHub fine-grained personal access token。Token 只保留於該分頁的 `sessionStorage`。每次修改會寫入儲存庫的 `progress.json`；其他電腦會讀取相同檔案，頁面每 30 秒更新一次。
@@ -22,4 +24,4 @@ python -m http.server 8000
 
 ## 部署
 
-儲存庫有 `.github/workflows/deploy.yml`，每次推送到 `main` 都會建立並部署 GitHub Pages。儲存庫的 **Settings → Pages → Build and deployment → Source** 需選擇 **GitHub Actions**。
+儲存庫有 `.github/workflows/deploy.yml`，每次推送到 `main` 都會建立並部署 GitHub Pages。Pages 的發布來源已設為 GitHub Actions。
