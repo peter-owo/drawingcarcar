@@ -157,10 +157,6 @@
       "done": true,
       "by": ""
     },
-    "beam-7": {
-      "done": true,
-      "by": ""
-    },
     "beam-9": {
       "done": true,
       "by": ""
@@ -174,7 +170,7 @@
       "by": ""
     },
     "beam-angle": {
-      "done": true,
+      "done": false,
       "by": ""
     },
     "connector-t": {
@@ -202,6 +198,10 @@
       "by": ""
     },
     "plate-2": {
+      "done": false,
+      "by": ""
+    },
+    "beam-5": {
       "done": false,
       "by": ""
     }

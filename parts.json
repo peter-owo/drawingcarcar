@@ -162,7 +162,7 @@
   {
     "id": "headlight-lens",
     "number": "017",
-    "name": "頭燈透明燈罩",
+    "name": "透明圓形燈座 A",
     "group": "燈與細節",
     "image": "assets/parts/headlight-lens.webp",
     "page": 3,
@@ -172,7 +172,7 @@
   {
     "id": "headlight-base",
     "number": "018",
-    "name": "頭燈圓形底座",
+    "name": "透明圓形燈座 B",
     "group": "燈與細節",
     "image": "assets/parts/headlight-base.webp",
     "page": 3,
@@ -390,14 +390,14 @@
     "initiallyDone": true
   },
   {
-    "id": "beam-7",
+    "id": "beam-5",
     "number": "040",
-    "name": "直樑 7L",
+    "name": "直樑 5L",
     "group": "樑與連接件",
-    "image": "assets/parts/beam-7.webp",
+    "image": "assets/parts/beam-5.webp",
     "page": 24,
-    "cad": "sw2026/Liftarms/Liftarm 7L.SLDPRT",
-    "initiallyDone": true
+    "cad": null,
+    "initiallyDone": false
   },
   {
     "id": "beam-9",
@@ -432,12 +432,12 @@
   {
     "id": "beam-angle",
     "number": "044",
-    "name": "斜角短樑",
+    "name": "雙孔短樑（灰色）",
     "group": "樑與連接件",
     "image": "assets/parts/beam-angle.webp",
-    "page": 25,
-    "cad": "sw2026/Liftarms/Liftarm 2L 1X.SLDPRT",
-    "initiallyDone": true
+    "page": 7,
+    "cad": null,
+    "initiallyDone": false
   },
   {
     "id": "connector-t",
