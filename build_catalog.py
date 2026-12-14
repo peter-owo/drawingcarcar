@@ -11,7 +11,8 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT.parent
-PDF = (SOURCE / 'assembly_manual.pdf').read_bytes()
+PDF_PATH = ROOT / 'manual.pdf' if (ROOT / 'manual.pdf').exists() else SOURCE / 'assembly_manual.pdf'
+PDF = PDF_PATH.read_bytes()
 JPEGS = []
 for match in re.finditer(rb'/Filter\s*/DCTDecode', PDF):
     start = PDF.find(b'\xff\xd8', match.end())
@@ -86,7 +87,7 @@ for index, (key, name, group, page, box, cad) in enumerate(PARTS, 1):
     canvas = Image.new('RGB', (300, 200), '#d9edf4')
     canvas.paste(crop, ((300 - crop.width)//2, (200 - crop.height)//2))
     canvas.save(assets / f'{key}.webp', 'WEBP', quality=86)
-    if cad:
+    if cad and (SOURCE / 'sw2026').exists():
         assert (SOURCE / 'sw2026' / cad).exists(), cad
     catalog.append(dict(id=key, number=f'{index:03}', name=name, group=group,
                         image=f'assets/parts/{key}.webp', page=page,

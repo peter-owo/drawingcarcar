@@ -8,7 +8,6 @@ let progress = { version: 1, items: {} };
 let token = sessionStorage.getItem('drawingcarcar-token') || '';
 let saveQueue = [];
 let saving = false;
-let remoteAvailable = false;
 
 const $ = id => document.getElementById(id);
 const status = (message, mode = '') => {
@@ -116,6 +115,7 @@ function updatePart(id, patch) {
 async function flushQueue() {
   if (saving || !token) return;
   saving = true;
+  $('retry-button').hidden = true;
   while (saveQueue.length) {
     const change = saveQueue[0];
     status('正在同步變更');
@@ -129,10 +129,9 @@ async function flushQueue() {
           method: 'PUT', headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: `Update ${change.id} progress`, content: encode(data), sha: latest.sha, branch: BRANCH })
         });
-        if (response.status === 409 || response.status === 422) continue;
+        if (response.status === 409) continue;
         if (!response.ok) throw new Error(`儲存失敗（${response.status}）`);
         saved = true;
-        remoteAvailable = true;
       } catch (error) {
         status(error.message, 'error');
         break;
@@ -140,6 +139,7 @@ async function flushQueue() {
     }
     if (!saved) {
       status('同步失敗，請重試', 'error');
+      $('retry-button').hidden = false;
       saving = false;
       return;
     }
@@ -154,11 +154,12 @@ async function refreshRemote() {
   try {
     const remote = await readRemote();
     progress = mergedProgress(remote.data);
-    remoteAvailable = true;
+    $('retry-button').hidden = true;
     refreshFilters(); render();
     status('已與 GitHub 同步', 'online');
   } catch (error) {
     status(`無法讀取共用進度：${error.message}`, 'error');
+    $('retry-button').hidden = false;
   }
 }
 
@@ -193,7 +194,7 @@ async function init() {
     for (const group of groups) $('group-filter').add(new Option(group, group));
     refreshFilters(); render();
     await refreshRemote();
-    setInterval(refreshRemote, 30000);
+    setInterval(refreshRemote, 90000);
   } catch (error) {
     status(`無法載入：${error.message}`, 'error');
   }
@@ -206,5 +207,6 @@ $('clear-filters').addEventListener('click', () => {
 });
 $('connect-button').addEventListener('click', () => token ? (sessionStorage.removeItem('drawingcarcar-token'), token = '', render(), status('編輯已關閉')) : $('connect-dialog').showModal());
 $('close-dialog').addEventListener('click', () => $('connect-dialog').close());
+$('retry-button').addEventListener('click', () => { if (saveQueue.length) void flushQueue(); else void refreshRemote(); });
 $('connect-form').addEventListener('submit', connect);
 void init();
