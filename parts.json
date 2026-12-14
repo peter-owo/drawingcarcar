@@ -1,0 +1,512 @@
+[
+  {
+    "id": "body",
+    "number": "001",
+    "name": "車身控制底座",
+    "group": "車身與外觀",
+    "image": "assets/parts/body.webp",
+    "page": 1,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "tile-long",
+    "number": "002",
+    "name": "車身長平板",
+    "group": "車身與外觀",
+    "image": "assets/parts/tile-long.webp",
+    "page": 2,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "tile-slope",
+    "number": "003",
+    "name": "車身斜面小板",
+    "group": "車身與外觀",
+    "image": "assets/parts/tile-slope.webp",
+    "page": 2,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "stud-square",
+    "number": "004",
+    "name": "方形接點座",
+    "group": "車身與外觀",
+    "image": "assets/parts/stud-square.webp",
+    "page": 2,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "wing-front-left",
+    "number": "005",
+    "name": "前翼片（左）",
+    "group": "車身與外觀",
+    "image": "assets/parts/wing-front-left.webp",
+    "page": 3,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "wing-front-right",
+    "number": "006",
+    "name": "前翼片（右）",
+    "group": "車身與外觀",
+    "image": "assets/parts/wing-front-right.webp",
+    "page": 4,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "nose-fin",
+    "number": "007",
+    "name": "車頭導流片",
+    "group": "車身與外觀",
+    "image": "assets/parts/nose-fin.webp",
+    "page": 7,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "hood-panel",
+    "number": "008",
+    "name": "曲面引擎蓋板",
+    "group": "車身與外觀",
+    "image": "assets/parts/hood-panel.webp",
+    "page": 18,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "side-panel",
+    "number": "009",
+    "name": "側邊飾板",
+    "group": "車身與外觀",
+    "image": "assets/parts/side-panel.webp",
+    "page": 11,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "fender",
+    "number": "010",
+    "name": "車輪拱板",
+    "group": "車身與外觀",
+    "image": "assets/parts/fender.webp",
+    "page": 9,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "rear-spoiler-left",
+    "number": "011",
+    "name": "尾翼片（左）",
+    "group": "車身與外觀",
+    "image": "assets/parts/rear-spoiler-left.webp",
+    "page": 27,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "rear-spoiler-right",
+    "number": "012",
+    "name": "尾翼片（右）",
+    "group": "車身與外觀",
+    "image": "assets/parts/rear-spoiler-right.webp",
+    "page": 27,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "fender-trim",
+    "number": "013",
+    "name": "輪拱弧形飾片",
+    "group": "車身與外觀",
+    "image": "assets/parts/fender-trim.webp",
+    "page": 28,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "steering-wheel",
+    "number": "014",
+    "name": "方向盤",
+    "group": "車身與外觀",
+    "image": "assets/parts/steering-wheel.webp",
+    "page": 6,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "wheelrim",
+    "number": "015",
+    "name": "輪框",
+    "group": "車身與外觀",
+    "image": "assets/parts/wheelrim.webp",
+    "page": 31,
+    "cad": "sw2026/wheels/輪框 (1).SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "tire",
+    "number": "016",
+    "name": "輪胎",
+    "group": "車身與外觀",
+    "image": "assets/parts/tire.webp",
+    "page": 31,
+    "cad": "sw2026/wheels/tire.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "headlight-lens",
+    "number": "017",
+    "name": "頭燈透明燈罩",
+    "group": "燈與細節",
+    "image": "assets/parts/headlight-lens.webp",
+    "page": 3,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "headlight-base",
+    "number": "018",
+    "name": "頭燈圓形底座",
+    "group": "燈與細節",
+    "image": "assets/parts/headlight-base.webp",
+    "page": 3,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "headlight-ring",
+    "number": "019",
+    "name": "頭燈圓環",
+    "group": "燈與細節",
+    "image": "assets/parts/headlight-ring.webp",
+    "page": 3,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "tail-light",
+    "number": "020",
+    "name": "透明尾燈",
+    "group": "燈與細節",
+    "image": "assets/parts/tail-light.webp",
+    "page": 25,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "hose",
+    "number": "021",
+    "name": "14L 軟管",
+    "group": "燈與細節",
+    "image": "assets/parts/hose.webp",
+    "page": 30,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "sticker",
+    "number": "022",
+    "name": "車身貼紙",
+    "group": "燈與細節",
+    "image": "assets/parts/sticker.webp",
+    "page": 18,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "axle-2",
+    "number": "023",
+    "name": "十字軸 2L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-2.webp",
+    "page": 7,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "axle-3",
+    "number": "024",
+    "name": "十字軸 3L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-3.webp",
+    "page": 7,
+    "cad": "sw2026/X_rods/X_rod_3L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "axle-4",
+    "number": "025",
+    "name": "十字軸 4L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-4.webp",
+    "page": 3,
+    "cad": "sw2026/X_rods/X_rod_4L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "axle-5",
+    "number": "026",
+    "name": "十字軸 5L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-5.webp",
+    "page": 7,
+    "cad": "sw2026/X_rods/X_rod_5L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "axle-7",
+    "number": "027",
+    "name": "十字軸 7L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-7.webp",
+    "page": 18,
+    "cad": "sw2026/X_rods/X_rod_7L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "axle-9",
+    "number": "028",
+    "name": "十字軸 9L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-9.webp",
+    "page": 6,
+    "cad": "sw2026/X_rods/X_rod_9L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "axle-11",
+    "number": "029",
+    "name": "十字軸 11L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-11.webp",
+    "page": 22,
+    "cad": "sw2026/X_rods/X_rod_11L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "axle-12",
+    "number": "030",
+    "name": "十字軸 12L",
+    "group": "軸與銷",
+    "image": "assets/parts/axle-12.webp",
+    "page": 1,
+    "cad": "sw2026/X_rods/X_rod_12L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "pin-1",
+    "number": "031",
+    "name": "連接銷 1L",
+    "group": "軸與銷",
+    "image": "assets/parts/pin-1.webp",
+    "page": 1,
+    "cad": "sw2026/pins/pin_1L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "pin-2",
+    "number": "032",
+    "name": "連接銷 2L",
+    "group": "軸與銷",
+    "image": "assets/parts/pin-2.webp",
+    "page": 2,
+    "cad": "sw2026/pins/pin_2L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "pin-2-axle",
+    "number": "033",
+    "name": "連接銷 2L／十字端",
+    "group": "軸與銷",
+    "image": "assets/parts/pin-2-axle.webp",
+    "page": 2,
+    "cad": "sw2026/pins/pin_2L1x.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "pin-3",
+    "number": "034",
+    "name": "連接銷 3L",
+    "group": "軸與銷",
+    "image": "assets/parts/pin-3.webp",
+    "page": 2,
+    "cad": "sw2026/pins/pin_3L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "pin-3-axle",
+    "number": "035",
+    "name": "連接銷 3L／十字端",
+    "group": "軸與銷",
+    "image": "assets/parts/pin-3-axle.webp",
+    "page": 7,
+    "cad": "sw2026/pins/pin_3L_1X.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "bush",
+    "number": "036",
+    "name": "套筒 1L",
+    "group": "軸與銷",
+    "image": "assets/parts/bush.webp",
+    "page": 1,
+    "cad": "sw2026/Bushs/Bush_1L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "half-bush",
+    "number": "037",
+    "name": "半套筒",
+    "group": "軸與銷",
+    "image": "assets/parts/half-bush.webp",
+    "page": 1,
+    "cad": null,
+    "initiallyDone": false
+  },
+  {
+    "id": "beam-2",
+    "number": "038",
+    "name": "直樑 2L",
+    "group": "樑與連接件",
+    "image": "assets/parts/beam-2.webp",
+    "page": 7,
+    "cad": "sw2026/Liftarms/Liftarm 2L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "beam-3",
+    "number": "039",
+    "name": "直樑 3L",
+    "group": "樑與連接件",
+    "image": "assets/parts/beam-3.webp",
+    "page": 2,
+    "cad": "sw2026/Liftarms/Liftarm 3L_1TX.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "beam-7",
+    "number": "040",
+    "name": "直樑 7L",
+    "group": "樑與連接件",
+    "image": "assets/parts/beam-7.webp",
+    "page": 24,
+    "cad": "sw2026/Liftarms/Liftarm 7L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "beam-9",
+    "number": "041",
+    "name": "直樑 9L",
+    "group": "樑與連接件",
+    "image": "assets/parts/beam-9.webp",
+    "page": 20,
+    "cad": "sw2026/Liftarms/Liftarm 9L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "beam-11",
+    "number": "042",
+    "name": "直樑 11L",
+    "group": "樑與連接件",
+    "image": "assets/parts/beam-11.webp",
+    "page": 27,
+    "cad": "sw2026/Liftarms/Liftarm 11L.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "beam-l",
+    "number": "043",
+    "name": "L 型樑",
+    "group": "樑與連接件",
+    "image": "assets/parts/beam-l.webp",
+    "page": 11,
+    "cad": "sw2026/Liftarms/Liftarm 3x5 L-Spape.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "beam-angle",
+    "number": "044",
+    "name": "斜角短樑",
+    "group": "樑與連接件",
+    "image": "assets/parts/beam-angle.webp",
+    "page": 25,
+    "cad": "sw2026/Liftarms/Liftarm 2L 1X.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "connector-t",
+    "number": "045",
+    "name": "T 型連接件",
+    "group": "樑與連接件",
+    "image": "assets/parts/connector-t.webp",
+    "page": 2,
+    "cad": "sw2026/connectors/T_hat.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "connector-l",
+    "number": "046",
+    "name": "L 型連接件",
+    "group": "樑與連接件",
+    "image": "assets/parts/connector-l.webp",
+    "page": 2,
+    "cad": "sw2026/connectors/L_X_hat.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "connector-cross",
+    "number": "047",
+    "name": "十字孔連接件",
+    "group": "樑與連接件",
+    "image": "assets/parts/connector-cross.webp",
+    "page": 6,
+    "cad": "sw2026/connectors/2way_X_hat.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "connector-perp",
+    "number": "048",
+    "name": "垂直三孔連接件",
+    "group": "樑與連接件",
+    "image": "assets/parts/connector-perp.webp",
+    "page": 24,
+    "cad": "sw2026/connectors/technic pin connector perpendicular 3L with Center Axle Hole.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "connector-axle",
+    "number": "049",
+    "name": "十字軸轉接件",
+    "group": "樑與連接件",
+    "image": "assets/parts/connector-axle.webp",
+    "page": 23,
+    "cad": "sw2026/connectors/T_hat_X.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "connector-round",
+    "number": "050",
+    "name": "圓孔轉接件",
+    "group": "樑與連接件",
+    "image": "assets/parts/connector-round.webp",
+    "page": 23,
+    "cad": "sw2026/connectors/T_hat_circle.SLDPRT",
+    "initiallyDone": true
+  },
+  {
+    "id": "plate-2",
+    "number": "051",
+    "name": "雙孔薄板",
+    "group": "樑與連接件",
+    "image": "assets/parts/plate-2.webp",
+    "page": 25,
+    "cad": null,
+    "initiallyDone": false
+  }
+]

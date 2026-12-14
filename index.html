@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>畫車車 · 零件協作清單</title>
+  <meta name="description" content="機械畫車車的零件 BOM 與協作繪圖進度。">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="畫車車，回到清單首頁"><span class="brand-mark" aria-hidden="true">▧</span><span>DRAWING <b>CARCAR</b></span></a>
+      <div class="masthead-actions"><span id="sync-status" class="sync-status" role="status" aria-live="polite">正在讀取進度</span><button id="connect-button" type="button" class="button button-dark">啟用編輯</button></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-main"><p class="eyebrow">PROJECT 01 / PARTS REGISTER</p><h1 id="page-title">零件協作清單<span class="title-dot">.</span></h1><p class="lede">對照組裝說明書，逐件完成 CAD 繪圖。勾選進度、留下完成者，所有協作者都能看到最新狀態。</p></div>
+        <div class="intro-note"><span class="note-index">01 — 03</span><p>依零件種類整理<br>重複用量只列一次</p><a href="manual.pdf" target="_blank" rel="noopener">開啟組裝說明書 <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="metrics" aria-label="繪圖進度統計"><div class="metric"><span>零件種類</span><strong id="total-count">—</strong></div><div class="metric"><span>已完成</span><strong id="done-count">—</strong></div><div class="metric"><span>待完成</span><strong id="todo-count">—</strong></div><div class="metric metric-progress"><span>整體進度</span><strong id="percent-count">—</strong><div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div></div></section>
+
+      <section class="register" aria-labelledby="register-title">
+        <div class="register-heading"><div><p class="eyebrow">BILL OF MATERIALS</p><h2 id="register-title">零件總表</h2></div><p id="result-count" class="result-count"></p></div>
+        <div class="toolbar"><label class="search-field"><span class="sr-only">搜尋零件名稱或編號</span><span aria-hidden="true" class="search-icon">⌕</span><input id="search" type="search" placeholder="搜尋零件名稱或編號" autocomplete="off"></label><div class="filter-fields"><label>狀態<select id="status-filter"><option value="all">全部狀態</option><option value="done">已完成</option><option value="todo">未完成</option></select></label><label>完成者<select id="person-filter"><option value="all">全部完成者</option></select></label><label>分類<select id="group-filter"><option value="all">全部分類</option></select></label></div><button id="clear-filters" class="text-button" type="button">清除篩選</button></div>
+        <div class="table-wrap"><table><caption class="sr-only">零件圖、名稱、完成狀態與完成者</caption><colgroup><col class="col-number"><col class="col-image"><col><col class="col-done"><col class="col-person"></colgroup><thead><tr><th scope="col">編號</th><th scope="col">零件圖</th><th scope="col">零件名稱</th><th scope="col">已完成</th><th scope="col">完成者</th></tr></thead><tbody id="parts-body"></tbody></table><p id="empty-state" class="empty-state" hidden>找不到符合條件的零件，請調整搜尋或篩選。</p></div>
+        <div class="table-footer"><span>圖片取自組裝說明書。已有 CAD 檔的零件先標為完成，完成者可再補上。</span><span>資料更新後會同步到 GitHub</span></div>
+      </section>
+    </main>
+    <footer class="footer"><span>DRAWING CARCAR / NCKU</span><a href="https://github.com/peter-owo/drawingcarcar" target="_blank" rel="noopener">專案原始碼 ↗</a></footer>
+  </div>
+
+  <dialog id="connect-dialog" aria-labelledby="dialog-title"><form id="connect-form" method="dialog"><div class="dialog-head"><span class="eyebrow">COLLABORATION ACCESS</span><button id="close-dialog" type="button" class="icon-button" aria-label="關閉">×</button></div><h2 id="dialog-title">啟用協作編輯</h2><p>使用有此儲存庫寫入權限的 GitHub 帳號，建立僅授權此儲存庫、Contents 讀寫權限的 fine-grained token。Token 只保留在這個分頁的工作階段。</p><label class="token-label" for="github-token">GitHub Token</label><input id="github-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required><p id="connect-error" class="form-error" role="alert"></p><div class="dialog-actions"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">建立 Token ↗</a><button class="button button-dark" type="submit">連接並編輯</button></div></form></dialog>
+</body>
+</html>

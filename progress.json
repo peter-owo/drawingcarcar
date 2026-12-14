@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "items": {
+    "body": {
+      "done": false,
+      "by": ""
+    },
+    "tile-long": {
+      "done": false,
+      "by": ""
+    },
+    "tile-slope": {
+      "done": false,
+      "by": ""
+    },
+    "stud-square": {
+      "done": false,
+      "by": ""
+    },
+    "wing-front-left": {
+      "done": false,
+      "by": ""
+    },
+    "wing-front-right": {
+      "done": false,
+      "by": ""
+    },
+    "nose-fin": {
+      "done": false,
+      "by": ""
+    },
+    "hood-panel": {
+      "done": false,
+      "by": ""
+    },
+    "side-panel": {
+      "done": false,
+      "by": ""
+    },
+    "fender": {
+      "done": false,
+      "by": ""
+    },
+    "rear-spoiler-left": {
+      "done": false,
+      "by": ""
+    },
+    "rear-spoiler-right": {
+      "done": false,
+      "by": ""
+    },
+    "fender-trim": {
+      "done": false,
+      "by": ""
+    },
+    "steering-wheel": {
+      "done": false,
+      "by": ""
+    },
+    "wheelrim": {
+      "done": true,
+      "by": ""
+    },
+    "tire": {
+      "done": true,
+      "by": ""
+    },
+    "headlight-lens": {
+      "done": false,
+      "by": ""
+    },
+    "headlight-base": {
+      "done": false,
+      "by": ""
+    },
+    "headlight-ring": {
+      "done": false,
+      "by": ""
+    },
+    "tail-light": {
+      "done": false,
+      "by": ""
+    },
+    "hose": {
+      "done": false,
+      "by": ""
+    },
+    "sticker": {
+      "done": false,
+      "by": ""
+    },
+    "axle-2": {
+      "done": false,
+      "by": ""
+    },
+    "axle-3": {
+      "done": true,
+      "by": ""
+    },
+    "axle-4": {
+      "done": true,
+      "by": ""
+    },
+    "axle-5": {
+      "done": true,
+      "by": ""
+    },
+    "axle-7": {
+      "done": true,
+      "by": ""
+    },
+    "axle-9": {
+      "done": true,
+      "by": ""
+    },
+    "axle-11": {
+      "done": true,
+      "by": ""
+    },
+    "axle-12": {
+      "done": true,
+      "by": ""
+    },
+    "pin-1": {
+      "done": true,
+      "by": ""
+    },
+    "pin-2": {
+      "done": true,
+      "by": ""
+    },
+    "pin-2-axle": {
+      "done": true,
+      "by": ""
+    },
+    "pin-3": {
+      "done": true,
+      "by": ""
+    },
+    "pin-3-axle": {
+      "done": true,
+      "by": ""
+    },
+    "bush": {
+      "done": true,
+      "by": ""
+    },
+    "half-bush": {
+      "done": false,
+      "by": ""
+    },
+    "beam-2": {
+      "done": true,
+      "by": ""
+    },
+    "beam-3": {
+      "done": true,
+      "by": ""
+    },
+    "beam-7": {
+      "done": true,
+      "by": ""
+    },
+    "beam-9": {
+      "done": true,
+      "by": ""
+    },
+    "beam-11": {
+      "done": true,
+      "by": ""
+    },
+    "beam-l": {
+      "done": true,
+      "by": ""
+    },
+    "beam-angle": {
+      "done": true,
+      "by": ""
+    },
+    "connector-t": {
+      "done": true,
+      "by": ""
+    },
+    "connector-l": {
+      "done": true,
+      "by": ""
+    },
+    "connector-cross": {
+      "done": true,
+      "by": ""
+    },
+    "connector-perp": {
+      "done": true,
+      "by": ""
+    },
+    "connector-axle": {
+      "done": true,
+      "by": ""
+    },
+    "connector-round": {
+      "done": true,
+      "by": ""
+    },
+    "plate-2": {
+      "done": false,
+      "by": ""
+    }
+  }
+}
