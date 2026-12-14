@@ -1,0 +1,112 @@
+LDraw Parts Library contributors
+https://library.ldraw.org/library/updates/complete.zip
+https://creativecommons.org/licenses/by/4.0/
+Rendered with custom materials, colours, lighting and camera angles. Model matches are approximate.
+
+002   11947.dat   Technic Panel Fairing Smooth #22 (Thin Short)
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+003   11946.dat   Technic Panel Fairing Smooth #21 (Thin Short)
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+004   11947.dat   Technic Panel Fairing Smooth #22 (Thin Short)
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+005   11946.dat   Technic Panel Fairing Smooth #21 (Thin Short)
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+009   87080.dat   Technic Panel Fairing Smooth #1 (Short)
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+010   87086.dat   Technic Panel Fairing Smooth #2 (Short)
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+012   42531.dat   Technic Panel  9 x  2 x  3 Mudguard Arched #30
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+013   25214.dat   Cylinder  2 x  2 Elbow with Axle Holes
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+014   41669.dat   Technic Tooth  1 x  3 with Axlehole with Rounded Bottom Cavity
+Author: Guy Vivan [guyvivan]
+Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+
+016   32201.dat   Technic Axle Flexible 14
+Author: Steve Bliss [sbliss]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+036   11214.dat   Technic Axle Pin Long with Friction with  2L Pin
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+038   32054.dat   Technic Pin Long with Stop Bush
+Author: Guy Vivan [guyvivan]
+Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+
+039   18651.dat   Technic Axle Pin Long with Friction with  2L Axle
+Author: Owen Burgoyne [C3POwen]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+040   32062.dat   Technic Axle  2 Notched
+Author: Steve Bliss [sbliss]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+051   32014.dat   Technic Angle Connector #6 (90 degree)
+Author: Lutz Uhlmann [El-Lutzo]
+Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+
+052   15100.dat   Technic Pin with Friction with Perpendicular Pin Hole Type 1
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+053   22961.dat   Technic Axle with Perpendicular Pin Hole
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+056   63869.dat   Technic Cross Block 3 x 2 (Axle/Triple Pin)
+Author: Santeri Piippo [arezey]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+059   32013.dat   Technic Angle Connector #1
+Author: Lutz Uhlmann [El-Lutzo]
+Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+
+061   32034.dat   Technic Angle Connector #2 (180 degree)
+Author: Lutz Uhlmann [El-Lutzo]
+Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+
+062   59443.dat   Technic Axle Joiner Inline Smooth
+Author: Philippe Hurbain [Philo]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+064   4265c.dat   ~Moved to 32123
+Author: [PTadmin]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+066   54200.dat   Slope Brick 31  1 x  1 x  0.667
+Author: Orion Pobursky [OrionP]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+067   3024.dat   Plate  1 x  1
+Author: James Jessiman
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+068   3070b.dat   Tile  1 x  1 with Groove
+Author: Chris Dee [cwdee]
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+071   4032a.dat   Plate  2 x  2 Round with Axlehole
+Author: James Jessiman
+Licensed under CC BY 4.0 : see CAreadme.txt
+
+073   98138.dat   Tile  1 x  1 Round with Groove
+Author: Magnus Forsberg [MagFors]
+Licensed under CC BY 4.0 : see CAreadme.txt

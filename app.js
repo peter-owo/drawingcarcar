@@ -1,3 +1,53 @@
+const modelRefs = {
+  "body": null,
+  "wing-front-left": "11947",
+  "wing-front-right": "11946",
+  "nose-fin": "11947",
+  "nose-b": "11946",
+  "hood-a": null,
+  "hood-b": null,
+  "hood-panel": null,
+  "side-panel": "87080",
+  "side-b": "87086",
+  "fender": "42531",
+  "fender-trim": "25214",
+  "fin": "41669",
+  "steering-wheel": null,
+  "hose": "32201",
+  "beam-3": null,
+  "mid-3": null,
+  "pin-3-axle": "11214",
+  "stop": "32054",
+  "front-pin": "18651",
+  "axle-2": "32062",
+  "bar2": null,
+  "bar3": null,
+  "bar4": null,
+  "connector-l": "32014",
+  "connector-round": "15100",
+  "rod-end": "22961",
+  "connector-perp": "63869",
+  "side-t": null,
+  "short-t": null,
+  "angle-end": "32013",
+  "through": null,
+  "long-t": "32034",
+  "sleeve": "59443",
+  "half-bush": "4265c",
+  "tile-slope": "54200",
+  "stud-square": "3024",
+  "tile1": "3070b",
+  "headlight-base": "4032a",
+  "tail-light": "98138"
+};
+function hd(p) {
+  return "assets/hd/" + p.id + (p.id === "body" ? ".svg" : ".webp");
+}
+function modelLabel(id) {
+  const ref = modelRefs[id];
+  if (ref === null) return "依說明書重建的示意圖";
+  return ref ? "LDraw " + ref + " · 近似模型" : "SolidWorks 零件模型";
+}
 const endpoint =
   "https://drawingcarcar-sync-powo.enchantingchick4.chatgpt.site/progress";
 const $ = (q) => document.querySelector(q),
@@ -88,7 +138,7 @@ async function save(p, patch) {
 }
 function create(p) {
   let tr = (p.row = document.createElement("tr"));
-  tr.innerHTML = `<td>${p.number}</td><td><button class="zoom" aria-label="放大 ${p.name}"><img loading="lazy" src="${p.image}" alt="${p.name}"></button></td><td><b>${p.name}</b><small>${groups[p.group]} · <a target="_blank" href="manual.pdf#page=${p.page}">PDF 第 ${p.page} 頁</a>${p.page === 31 ? " · 示意圖" : ""}</small></td><td><label><input type="checkbox" aria-label="${p.name} 已完成"><span></span></label></td><td><input maxlength="60" placeholder="填寫姓名" aria-label="${p.name} 完成者"></td>`;
+  tr.innerHTML = `<td>${p.number}</td><td><button class="zoom" aria-label="放大 ${p.name}"><img loading="lazy" src="${hd(p)}" alt="${p.name}"></button></td><td><b>${p.name}</b><small>${groups[p.group]} · <a target="_blank" href="manual.pdf#page=${p.page}">PDF 第 ${p.page} 頁</a></small></td><td><label><input type="checkbox" aria-label="${p.name} 已完成"><span></span></label></td><td><input maxlength="60" placeholder="填寫姓名" aria-label="${p.name} 完成者"></td>`;
   p.box = tr.querySelector("input");
   p.input = tr.lastChild.querySelector("input");
   p.box.onchange = () => save(p, { done: p.box.checked });
@@ -99,7 +149,13 @@ function create(p) {
     if (e.key === "Enter" && !e.isComposing) p.input.blur();
   };
   tr.querySelector("button").onclick = () => {
-    dialog.querySelector("img").src = p.image;
+    const model = dialog.querySelector("img");
+    model.src = hd(p);
+    model.alt = p.name;
+    dialog.querySelector("figcaption").textContent = modelLabel(p.id);
+    const wheel = ["wheelrim", "tire"].includes(p.id);
+    dialog.querySelector(".reference").src = wheel ? "assets/hd/reference.jpg" : p.image;
+    dialog.querySelector(".caption").textContent = wheel ? "說明書整車圖" : "說明書原圖";
     dialog.querySelector("h2").textContent = p.name;
     dialog.querySelector("a").href = tr.querySelector("a").href;
     dialog.showModal();

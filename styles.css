@@ -157,8 +157,8 @@ td:last-child input {
 }
 .zoom img {
   display: block;
-  width: 104px;
-  height: 70px;
+  width: 122px;
+  height: 83px;
   object-fit: contain;
 }
 .zoom:hover {
@@ -209,13 +209,35 @@ footer,
   font-size: 14px;
 }
 dialog {
-  width: min(420px, 94%);
+  width: min(980px, 94%);
   border: 0;
   border-radius: 14px;
   text-align: center;
 }
+.compare {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+.compare figure {
+  margin: 0;
+  padding: 12px;
+  background: #f4f7fa;
+  border-radius: 10px;
+}
 dialog img {
   width: 100%;
+  height: min(44vh, 410px);
+  object-fit: contain;
+}
+dialog p, figcaption {
+  font-size: 14px;
+  color: #43556c;
+}
+@media (max-width: 620px) {
+  .compare { grid-template-columns: 1fr; }
+  dialog img { height: 25vh; }
+  dialog .reference { height: 17vh; }
 }
 dialog form {
   text-align: right;

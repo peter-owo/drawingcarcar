@@ -4,8 +4,8 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>畫車車 · 零件協作表</title
-  ><link rel="stylesheet" href="styles.css" />
-  <script defer src="app.js"></script>
+  ><link rel="stylesheet" href="styles.css?v=hd1" />
+  <script defer src="app.js?v=hd1"></script>
   <header>
     <b><i>● ● ●</i> 畫車車</b
     ><button id="sync" aria-live="polite">連線中</button
@@ -46,13 +46,17 @@
     <p hidden id="empty">沒有符合條件的零件</p>
     <footer>
       點圖片可放大。初始勾選依 CAD
-      檔名推定，請核對實物。輪組為示意圖，貼紙不列入建模。
+      檔名推定，請核對實物。貼紙不列入建模。<a href="credits.txt" target="_blank">模型來源與授權</a>
     </footer>
   </main>
   <dialog>
     <form method="dialog"><button>關閉</button></form>
-    <img />
     <h2></h2>
+    <div class="compare">
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <figure><img class="reference" alt="說明書對照圖"><figcaption class="caption"></figcaption></figure>
+    </div>
+    <p>圖片供辨識，孔位與尺寸請以實物為準。</p>
     <a target="_blank">查看說明書</a>
   </dialog>
 </html>
